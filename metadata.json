@@ -1,0 +1,6 @@
+{
+  "name": "GeoVisión Profunda",
+  "description": "Exploración cognitiva de hidrocarburos, escaneo geoespacial y geológico 3D asistido por inteligencia artificial con privacidad ética y control total de datos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
