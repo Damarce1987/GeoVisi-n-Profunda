@@ -12,6 +12,12 @@ import PGAMonitorPanel, { PGADataPoint } from './components/PGAMonitorPanel';
 import SecurityStatusBadge from './components/SecurityStatusBadge';
 import FaultVeinExplorer from './components/FaultVeinExplorer';
 import MiningOraclePanel from './components/MiningOraclePanel';
+import {
+  PGAAlertEvent,
+  PGAAlertThresholds,
+  SeismicAlertBellButton,
+  SeismicAlertToasts,
+} from './components/SeismicAlertSystem';
 import { GeologicModality } from './types';
 
 type ViewMode = 'faults' | 'subsoil' | 'oracles';
@@ -48,9 +54,18 @@ export default function App() {
     'Electromagnética',
   ]);
   const [exported, setExported] = useState<boolean>(false);
+  const [pgaThresholds, setPgaThresholds] = useState<PGAAlertThresholds>({
+    warning: 0.195,
+    critical: 0.205,
+  });
+  const [alertHistory, setAlertHistory] = useState<PGAAlertEvent[]>([]);
+  const [activeToasts, setActiveToasts] = useState<PGAAlertEvent[]>([]);
+  const [alertsMuted, setAlertsMuted] = useState<boolean>(false);
 
   const sensorDataRef = useRef<SensorData[]>([]);
   const pgaDataRef = useRef<PGADataPoint[]>([]);
+  const alertsMutedRef = useRef<boolean>(false);
+  alertsMutedRef.current = alertsMuted;
 
   const handleSensorDataUpdate = useCallback((records: SensorData[]) => {
     sensorDataRef.current = records;
@@ -58,6 +73,29 @@ export default function App() {
 
   const handlePgaDataUpdate = useCallback((records: PGADataPoint[]) => {
     pgaDataRef.current = records;
+  }, []);
+
+  const handleAlertEvent = useCallback((event: PGAAlertEvent) => {
+    setAlertHistory((prev) => [event, ...prev].slice(0, 20));
+    if (!alertsMutedRef.current) {
+      setActiveToasts((prev) => [event, ...prev].slice(0, 3));
+      window.setTimeout(() => {
+        setActiveToasts((prev) => prev.filter((t) => t.id !== event.id));
+      }, 6500);
+    }
+  }, []);
+
+  const handleDismissToast = useCallback((id: string) => {
+    setActiveToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const handleAcknowledgeAll = useCallback(() => {
+    setAlertHistory((prev) => prev.map((a) => ({ ...a, acknowledged: true })));
+  }, []);
+
+  const handleClearAlerts = useCallback(() => {
+    setAlertHistory([]);
+    setActiveToasts([]);
   }, []);
 
   const toggleModality = (mod: GeologicModality) => {
@@ -96,11 +134,23 @@ export default function App() {
       'Freq_Cordillera_Hz',
       'PGA_Pacifico_Cauca_g',
       'Freq_Pacifico_Cauca_Hz',
+      'Umbral_Preventivo_g',
+      'Umbral_Critico_g',
+      'Estado_Alerta_PGA',
     ];
 
     const rows = orderedTimes.map((time) => {
       const s = sensorByTime.get(time);
       const p = pgaByTime.get(time);
+      const maxPga = p ? Math.max(p.cordilleraOriental, p.pacificoCauca) : null;
+      const alertState =
+        maxPga === null
+          ? ''
+          : maxPga >= pgaThresholds.critical
+            ? 'CRITICO'
+            : maxPga >= pgaThresholds.warning
+              ? 'PREVENTIVO'
+              : 'NORMAL';
       return [
         time,
         selectedBiomarker,
@@ -111,6 +161,9 @@ export default function App() {
         p ? p.freqCordillera.toFixed(2) : '',
         p ? p.pacificoCauca.toFixed(4) : '',
         p ? p.freqPacifico.toFixed(2) : '',
+        pgaThresholds.warning.toFixed(3),
+        pgaThresholds.critical.toFixed(3),
+        alertState,
       ]
         .map(escapeCsvCell)
         .join(',');
@@ -154,6 +207,13 @@ export default function App() {
         <header className="flex flex-wrap justify-between items-center gap-2.5 pb-3 border-b border-slate-800 shrink-0">
           <h2 className="text-lg lg:text-xl font-medium text-slate-100">Exploración del Subsuelo</h2>
           <div className="flex items-center gap-2 flex-wrap">
+            <SeismicAlertBellButton
+              alerts={alertHistory}
+              muted={alertsMuted}
+              onToggleMute={() => setAlertsMuted((m) => !m)}
+              onAcknowledgeAll={handleAcknowledgeAll}
+              onClearAll={handleClearAlerts}
+            />
             <SecurityStatusBadge />
             <select
               value={selectedBiomarker}
@@ -272,7 +332,12 @@ export default function App() {
           </div>
           <div className="w-full lg:w-[390px] xl:w-[420px] flex flex-col gap-4 shrink-0 lg:overflow-y-auto min-h-0">
             <div className="flex-1 min-h-[280px]">
-              <PGAMonitorPanel onDataUpdate={handlePgaDataUpdate} />
+              <PGAMonitorPanel
+                onDataUpdate={handlePgaDataUpdate}
+                thresholds={pgaThresholds}
+                onThresholdsChange={setPgaThresholds}
+                onAlertEvent={handleAlertEvent}
+              />
             </div>
             <div className="flex-1 min-h-[235px]">
               <SensorMetricsPanel onDataUpdate={handleSensorDataUpdate} />
@@ -280,6 +345,7 @@ export default function App() {
           </div>
         </div>
       </main>
+      <SeismicAlertToasts toasts={activeToasts} onDismiss={handleDismissToast} />
     </div>
   );
 }

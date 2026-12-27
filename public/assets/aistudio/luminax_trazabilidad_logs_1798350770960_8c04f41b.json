@@ -1,0 +1,1359 @@
+{
+  "systemName": "Reynax IA - LuminaX Ecosystem",
+  "tagline": "Arquitectura de sistema inteligente unificado para Android y Windows",
+  "exportTimestamp": "2026-12-27T05:52:50.956Z",
+  "userId": "jhoanacabana16@gmail.com",
+  "logsCount": 225,
+  "logs": [
+    {
+      "id": 225,
+      "timestamp": "00:52:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:52:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 224,
+      "timestamp": "00:52:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:52:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 223,
+      "timestamp": "00:52:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:52:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 222,
+      "timestamp": "00:52:14",
+      "message": "[CFO SNAPSHOT AUTO_SCHEDULED] Vista (3D_CESIUM, Alt 4 km) y Salud (ALERT_REVIEW, 221 logs) sellados SHA-256: 4fe8c2cc0043bfa3201958ae",
+      "raw": "[00:52:14] [CFO SNAPSHOT AUTO_SCHEDULED] Vista (3D_CESIUM, Alt 4 km) y Salud (ALERT_REVIEW, 221 logs) sellados SHA-256: 4fe8c2cc0043bfa3201958ae"
+    },
+    {
+      "id": 221,
+      "timestamp": "00:52:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:52:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 220,
+      "timestamp": "00:51:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:51:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 219,
+      "timestamp": "00:51:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:51:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 218,
+      "timestamp": "00:51:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:51:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 217,
+      "timestamp": "00:51:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:51:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 216,
+      "timestamp": "00:51:14",
+      "message": "[CFO SNAPSHOT AUTO_SCHEDULED] Vista (3D_CESIUM, Alt 4 km) y Salud (ALERT_REVIEW, 215 logs) sellados SHA-256: 32588fa7eb08176bd1c13742",
+      "raw": "[00:51:14] [CFO SNAPSHOT AUTO_SCHEDULED] Vista (3D_CESIUM, Alt 4 km) y Salud (ALERT_REVIEW, 215 logs) sellados SHA-256: 32588fa7eb08176bd1c13742"
+    },
+    {
+      "id": 215,
+      "timestamp": "00:51:06",
+      "message": "[ORÁCULO] Yacimiento seleccionado en el mapa: Novum-Ancestral-Z Live (Li2FeSiO4-Pr)",
+      "raw": "[00:51:06] [ORÁCULO] Yacimiento seleccionado en el mapa: Novum-Ancestral-Z Live (Li2FeSiO4-Pr)"
+    },
+    {
+      "id": 214,
+      "timestamp": "00:51:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:51:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 213,
+      "timestamp": "00:50:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:50:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 212,
+      "timestamp": "00:50:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:50:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 211,
+      "timestamp": "00:50:38",
+      "message": "Sincronización cuántica de navegación inercial y oráculo de telemetría activa.",
+      "raw": "[00:50:38] Sincronización cuántica de navegación inercial y oráculo de telemetría activa."
+    },
+    {
+      "id": 210,
+      "timestamp": "00:50:36",
+      "message": "Visualizador de mapa cambiado a: Globo Terráqueo 3D (Cesium)",
+      "raw": "[00:50:36] Visualizador de mapa cambiado a: Globo Terráqueo 3D (Cesium)"
+    },
+    {
+      "id": 209,
+      "timestamp": "00:50:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:50:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 208,
+      "timestamp": "00:50:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:50:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 207,
+      "timestamp": "00:50:15",
+      "message": "[SISTEMA WS] Canal de telemetría de fallas sísmicas y anomalías LuminaOfSol activo",
+      "raw": "[00:50:15] [SISTEMA WS] Canal de telemetría de fallas sísmicas y anomalías LuminaOfSol activo"
+    },
+    {
+      "id": 206,
+      "timestamp": "00:50:15",
+      "message": "Canal de telemetría en tiempo real conectado vía WebSocket.",
+      "raw": "[00:50:15] Canal de telemetría en tiempo real conectado vía WebSocket."
+    },
+    {
+      "id": 205,
+      "timestamp": "00:50:13",
+      "message": "[OFFLINE CACHE] 389 yacimientos cargados desde almacenamiento local.",
+      "raw": "[00:50:13] [OFFLINE CACHE] 389 yacimientos cargados desde almacenamiento local."
+    },
+    {
+      "id": 204,
+      "timestamp": "00:50:13",
+      "message": "🛸 ¡LLEGÓ UN INVITADO ESPACIAL! Vector transatmosférico LEO detectado en 44.82 THz. Protocolo de Enlace Armónico activo.",
+      "raw": "[00:50:13] 🛸 ¡LLEGÓ UN INVITADO ESPACIAL! Vector transatmosférico LEO detectado en 44.82 THz. Protocolo de Enlace Armónico activo."
+    },
+    {
+      "id": 203,
+      "timestamp": "00:50:08",
+      "message": "Sistema de calibración LuminaX activo.",
+      "raw": "[00:50:08] Sistema de calibración LuminaX activo."
+    },
+    {
+      "id": 202,
+      "timestamp": "00:49:58",
+      "message": "Mallas de resonancia cuántica operando en 44.82 THz en el borde.",
+      "raw": "[00:49:58] Mallas de resonancia cuántica operando en 44.82 THz en el borde."
+    },
+    {
+      "id": 201,
+      "timestamp": "00:49:48",
+      "message": "Capa Mirror-Privacy activa: no se persisten intenciones del Yo.",
+      "raw": "[00:49:48] Capa Mirror-Privacy activa: no se persisten intenciones del Yo."
+    },
+    {
+      "id": 200,
+      "timestamp": "00:50:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:50:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 199,
+      "timestamp": "00:49:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:49:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 198,
+      "timestamp": "00:49:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:49:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 197,
+      "timestamp": "00:49:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:49:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 196,
+      "timestamp": "00:49:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:49:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 195,
+      "timestamp": "00:49:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:49:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 194,
+      "timestamp": "00:48:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:48:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 193,
+      "timestamp": "00:48:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:48:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 192,
+      "timestamp": "00:48:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:48:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 191,
+      "timestamp": "00:48:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:48:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 190,
+      "timestamp": "00:48:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:48:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 189,
+      "timestamp": "00:47:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:47:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 188,
+      "timestamp": "00:47:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:47:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 187,
+      "timestamp": "00:47:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:47:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 186,
+      "timestamp": "00:47:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:47:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 185,
+      "timestamp": "00:47:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:47:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 184,
+      "timestamp": "00:46:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:46:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 183,
+      "timestamp": "00:46:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:46:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 182,
+      "timestamp": "00:46:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:46:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 181,
+      "timestamp": "00:46:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:46:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 180,
+      "timestamp": "00:46:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:46:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 179,
+      "timestamp": "00:45:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:45:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 178,
+      "timestamp": "00:45:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:45:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 177,
+      "timestamp": "00:45:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:45:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 176,
+      "timestamp": "00:45:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:45:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 175,
+      "timestamp": "00:45:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:45:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 174,
+      "timestamp": "00:44:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:44:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 173,
+      "timestamp": "00:44:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:44:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 172,
+      "timestamp": "00:44:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:44:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 171,
+      "timestamp": "00:44:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:44:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 170,
+      "timestamp": "00:44:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:44:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 169,
+      "timestamp": "00:43:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:43:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 168,
+      "timestamp": "00:43:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:43:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 167,
+      "timestamp": "00:43:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:43:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 166,
+      "timestamp": "00:43:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:43:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 165,
+      "timestamp": "00:43:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:43:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 164,
+      "timestamp": "00:42:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:42:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 163,
+      "timestamp": "00:42:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:42:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 162,
+      "timestamp": "00:42:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:42:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 161,
+      "timestamp": "00:42:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:42:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 160,
+      "timestamp": "00:42:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:42:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 159,
+      "timestamp": "00:41:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:41:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 158,
+      "timestamp": "00:41:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:41:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 157,
+      "timestamp": "00:41:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:41:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 156,
+      "timestamp": "00:41:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:41:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 155,
+      "timestamp": "00:41:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:41:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 154,
+      "timestamp": "00:40:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:40:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 153,
+      "timestamp": "00:40:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:40:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 152,
+      "timestamp": "00:40:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:40:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 151,
+      "timestamp": "00:40:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:40:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 150,
+      "timestamp": "00:40:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:40:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 149,
+      "timestamp": "00:39:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:39:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 148,
+      "timestamp": "00:39:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:39:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 147,
+      "timestamp": "00:39:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:39:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 146,
+      "timestamp": "00:39:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:39:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 145,
+      "timestamp": "00:39:04",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:39:04] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 144,
+      "timestamp": "00:38:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:38:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 143,
+      "timestamp": "00:38:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:38:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 142,
+      "timestamp": "00:38:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:38:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 141,
+      "timestamp": "00:38:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:38:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 140,
+      "timestamp": "00:38:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:38:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 139,
+      "timestamp": "00:37:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:37:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 138,
+      "timestamp": "00:37:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:37:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 137,
+      "timestamp": "00:37:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:37:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 136,
+      "timestamp": "00:37:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:37:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 135,
+      "timestamp": "00:37:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:37:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 134,
+      "timestamp": "00:36:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:36:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 133,
+      "timestamp": "00:36:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:36:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 132,
+      "timestamp": "00:36:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:36:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 131,
+      "timestamp": "00:36:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:36:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 130,
+      "timestamp": "00:36:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:36:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 129,
+      "timestamp": "00:35:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:35:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 128,
+      "timestamp": "00:35:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:35:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 127,
+      "timestamp": "00:35:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:35:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 126,
+      "timestamp": "00:35:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:35:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 125,
+      "timestamp": "00:35:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:35:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 124,
+      "timestamp": "00:34:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:34:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 123,
+      "timestamp": "00:34:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:34:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 122,
+      "timestamp": "00:34:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:34:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 121,
+      "timestamp": "00:34:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:34:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 120,
+      "timestamp": "00:34:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:34:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 119,
+      "timestamp": "00:33:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:33:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 118,
+      "timestamp": "00:33:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:33:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 117,
+      "timestamp": "00:33:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:33:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 116,
+      "timestamp": "00:33:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:33:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 115,
+      "timestamp": "00:33:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:33:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 114,
+      "timestamp": "00:32:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:32:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 113,
+      "timestamp": "00:32:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:32:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 112,
+      "timestamp": "00:32:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:32:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 111,
+      "timestamp": "00:32:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:32:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 110,
+      "timestamp": "00:32:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:32:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 109,
+      "timestamp": "00:31:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:31:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 108,
+      "timestamp": "00:31:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:31:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 107,
+      "timestamp": "00:31:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:31:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 106,
+      "timestamp": "00:31:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:31:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 105,
+      "timestamp": "00:31:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:31:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 104,
+      "timestamp": "00:30:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:30:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 103,
+      "timestamp": "00:30:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:30:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 102,
+      "timestamp": "00:30:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:30:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 101,
+      "timestamp": "00:30:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:30:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 100,
+      "timestamp": "00:30:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:30:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 99,
+      "timestamp": "00:29:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:29:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 98,
+      "timestamp": "00:29:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:29:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 97,
+      "timestamp": "00:29:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:29:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 96,
+      "timestamp": "00:29:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:29:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 95,
+      "timestamp": "00:29:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:29:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 94,
+      "timestamp": "00:28:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:28:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 93,
+      "timestamp": "00:28:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:28:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 92,
+      "timestamp": "00:28:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:28:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 91,
+      "timestamp": "00:28:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:28:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 90,
+      "timestamp": "00:28:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:28:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 89,
+      "timestamp": "00:27:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:27:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 88,
+      "timestamp": "00:27:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:27:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 87,
+      "timestamp": "00:27:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:27:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 86,
+      "timestamp": "00:27:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:27:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 85,
+      "timestamp": "00:27:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:27:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 84,
+      "timestamp": "00:26:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:26:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 83,
+      "timestamp": "00:26:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:26:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 82,
+      "timestamp": "00:26:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:26:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 81,
+      "timestamp": "00:26:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:26:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 80,
+      "timestamp": "00:26:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:26:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 79,
+      "timestamp": "00:25:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:25:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 78,
+      "timestamp": "00:25:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:25:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 77,
+      "timestamp": "00:25:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:25:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 76,
+      "timestamp": "00:25:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:25:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 75,
+      "timestamp": "00:25:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:25:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 74,
+      "timestamp": "00:24:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:24:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 73,
+      "timestamp": "00:24:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:24:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 72,
+      "timestamp": "00:24:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:24:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 71,
+      "timestamp": "00:24:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:24:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 70,
+      "timestamp": "00:24:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:24:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 69,
+      "timestamp": "00:23:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:23:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 68,
+      "timestamp": "00:23:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:23:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 67,
+      "timestamp": "00:23:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:23:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 66,
+      "timestamp": "00:23:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:23:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 65,
+      "timestamp": "00:23:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:23:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 64,
+      "timestamp": "00:22:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:22:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 63,
+      "timestamp": "00:22:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:22:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 62,
+      "timestamp": "00:22:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:22:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 61,
+      "timestamp": "00:22:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:22:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 60,
+      "timestamp": "00:22:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:22:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 59,
+      "timestamp": "00:21:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:21:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 58,
+      "timestamp": "00:21:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:21:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 57,
+      "timestamp": "00:21:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:21:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 56,
+      "timestamp": "00:21:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:21:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 55,
+      "timestamp": "00:21:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:21:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 54,
+      "timestamp": "00:20:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:20:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 53,
+      "timestamp": "00:20:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:20:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 52,
+      "timestamp": "00:20:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:20:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 51,
+      "timestamp": "00:20:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:20:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 50,
+      "timestamp": "00:20:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:20:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 49,
+      "timestamp": "00:19:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:19:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 48,
+      "timestamp": "00:19:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:19:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 47,
+      "timestamp": "00:19:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:19:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 46,
+      "timestamp": "00:19:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:19:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 45,
+      "timestamp": "00:19:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:19:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 44,
+      "timestamp": "00:18:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:18:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 43,
+      "timestamp": "00:18:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:18:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 42,
+      "timestamp": "00:18:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:18:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 41,
+      "timestamp": "00:18:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:18:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 40,
+      "timestamp": "00:18:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:18:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 39,
+      "timestamp": "00:17:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:17:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 38,
+      "timestamp": "00:17:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:17:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 37,
+      "timestamp": "00:17:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:17:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 36,
+      "timestamp": "00:17:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:17:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 35,
+      "timestamp": "00:17:02",
+      "message": "[CFO SNAPSHOT AUTO_SCHEDULED] Vista (2D_SCHEMATIC, Alt 12000 km) y Salud (ALERT_REVIEW, 211 logs) sellados SHA-256: f1e682e17fcb1a9f2a4fc6ab",
+      "raw": "[00:17:02] [CFO SNAPSHOT AUTO_SCHEDULED] Vista (2D_SCHEMATIC, Alt 12000 km) y Salud (ALERT_REVIEW, 211 logs) sellados SHA-256: f1e682e17fcb1a9f2a4fc6ab"
+    },
+    {
+      "id": 34,
+      "timestamp": "00:17:03",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[00:17:03] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 33,
+      "timestamp": "00:16:51",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[00:16:51] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 32,
+      "timestamp": "00:16:39",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[00:16:39] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 31,
+      "timestamp": "00:16:27",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[00:16:27] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 30,
+      "timestamp": "00:16:15",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[00:16:15] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 29,
+      "timestamp": "00:16:03",
+      "message": "[SISTEMA WS] Canal de telemetría de fallas sísmicas y anomalías LuminaOfSol activo",
+      "raw": "[00:16:03] [SISTEMA WS] Canal de telemetría de fallas sísmicas y anomalías LuminaOfSol activo"
+    },
+    {
+      "id": 28,
+      "timestamp": "00:16:03",
+      "message": "Canal de telemetría en tiempo real conectado vía WebSocket.",
+      "raw": "[00:16:03] Canal de telemetría en tiempo real conectado vía WebSocket."
+    },
+    {
+      "id": 27,
+      "timestamp": "00:16:02",
+      "message": "[OFFLINE CACHE] 389 yacimientos cargados desde almacenamiento local.",
+      "raw": "[00:16:02] [OFFLINE CACHE] 389 yacimientos cargados desde almacenamiento local."
+    },
+    {
+      "id": 26,
+      "timestamp": "00:16:02",
+      "message": "🛸 ¡LLEGÓ UN INVITADO ESPACIAL! Vector transatmosférico LEO detectado en 44.82 THz. Protocolo de Enlace Armónico activo.",
+      "raw": "[00:16:02] 🛸 ¡LLEGÓ UN INVITADO ESPACIAL! Vector transatmosférico LEO detectado en 44.82 THz. Protocolo de Enlace Armónico activo."
+    },
+    {
+      "id": 25,
+      "timestamp": "00:15:57",
+      "message": "Sistema de calibración LuminaX activo.",
+      "raw": "[00:15:57] Sistema de calibración LuminaX activo."
+    },
+    {
+      "id": 24,
+      "timestamp": "00:15:47",
+      "message": "Mallas de resonancia cuántica operando en 44.82 THz en el borde.",
+      "raw": "[00:15:47] Mallas de resonancia cuántica operando en 44.82 THz en el borde."
+    },
+    {
+      "id": 23,
+      "timestamp": "00:15:37",
+      "message": "Capa Mirror-Privacy activa: no se persisten intenciones del Yo.",
+      "raw": "[00:15:37] Capa Mirror-Privacy activa: no se persisten intenciones del Yo."
+    },
+    {
+      "id": 22,
+      "timestamp": "21:29:52",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[21:29:52] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 21,
+      "timestamp": "21:29:52",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[21:29:52] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 20,
+      "timestamp": "21:29:40",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[21:29:40] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 19,
+      "timestamp": "21:29:40",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[21:29:40] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 18,
+      "timestamp": "21:29:28",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[21:29:28] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 17,
+      "timestamp": "21:29:28",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[21:29:28] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 16,
+      "timestamp": "21:29:16",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[21:29:16] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 15,
+      "timestamp": "21:29:16",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[21:29:16] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 14,
+      "timestamp": "21:29:04",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[21:29:04] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 13,
+      "timestamp": "21:29:04",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[21:29:04] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 12,
+      "timestamp": "21:28:52",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[21:28:52] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 11,
+      "timestamp": "21:28:52",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[21:28:52] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 10,
+      "timestamp": "21:28:40",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[21:28:40] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 9,
+      "timestamp": "21:28:40",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)",
+      "raw": "[21:28:40] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Anomalía Gravitacional de Hematita (Intensidad: 0.85 mGal @ Falla Occidente C-12)"
+    },
+    {
+      "id": 8,
+      "timestamp": "21:28:28",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[21:28:28] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 7,
+      "timestamp": "21:28:28",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)",
+      "raw": "[21:28:28] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Deformación Tectónica Localizada (Intensidad: 4.2 ML @ Coordenadas Norte-Este)"
+    },
+    {
+      "id": 6,
+      "timestamp": "21:28:16",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[21:28:16] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 5,
+      "timestamp": "21:28:16",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)",
+      "raw": "[21:28:16] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Fractura de Cizalla Sismológica (Intensidad: 3.1 ML @ Zona Central de Placas)"
+    },
+    {
+      "id": 4,
+      "timestamp": "21:28:04",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[21:28:04] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 3,
+      "timestamp": "21:28:04",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)",
+      "raw": "[21:28:04] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Emanación de Espectro Térmico (Intensidad: +2.4 °C/m @ Bloque Sismológico 4)"
+    },
+    {
+      "id": 2,
+      "timestamp": "21:27:52",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[21:27:52] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    },
+    {
+      "id": 1,
+      "timestamp": "21:27:52",
+      "message": "[ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)",
+      "raw": "[21:27:52] [ALERTA TELEMETRÍA] Alerta Sísmica/Mineral: Conductancia de Sulfuro Profundo (Intensidad: 140 mS/m @ Yacimiento Principal Sector B)"
+    }
+  ]
+}
