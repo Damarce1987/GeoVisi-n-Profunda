@@ -389,7 +389,7 @@ export default function SubsoilVisualizer({
   };
 
   return (
-    <div id="subsoil-container" ref={containerRef} className="bg-slate-950 rounded-xl border border-slate-800 p-4 relative overflow-hidden flex flex-col justify-between h-full">
+    <div id="subsoil-container" ref={containerRef} className="bg-slate-950 rounded-xl border border-slate-800 p-4 relative overflow-y-auto flex flex-col justify-between h-full">
       {/* Header telemetry info */}
       <div className="flex justify-between items-start z-10">
         <div>
