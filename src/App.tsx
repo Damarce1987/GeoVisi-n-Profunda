@@ -4,11 +4,31 @@
  */
 
 import { useCallback, useRef, useState } from 'react';
-import { Check, Download } from 'lucide-react';
+import { Box, Check, Download, GitBranch, Scale } from 'lucide-react';
 import SubsoilVisualizer from './components/SubsoilVisualizer';
 import TensorProcessor from './components/TensorProcessor';
 import SensorMetricsPanel, { SensorData } from './components/SensorMetricsPanel';
 import PGAMonitorPanel, { PGADataPoint } from './components/PGAMonitorPanel';
+import SecurityStatusBadge from './components/SecurityStatusBadge';
+import FaultVeinExplorer from './components/FaultVeinExplorer';
+import MiningOraclePanel from './components/MiningOraclePanel';
+import { GeologicModality } from './types';
+
+type ViewMode = 'faults' | 'subsoil' | 'oracles';
+
+const FREQUENCY_PRESETS = [
+  { min: 0.1, max: 10, label: '0.1–10 Hz' },
+  { min: 10, max: 50, label: '10–50 Hz' },
+  { min: 50, max: 200, label: '50–200 Hz' },
+  { min: 0.1, max: 200, label: '0.1Hz–200MHz' },
+];
+
+const ALL_MODALITIES: GeologicModality[] = [
+  'Sísmica',
+  'Gravimétrica',
+  'Electromagnética',
+  'Satelital',
+];
 
 function escapeCsvCell(value: string | number | undefined): string {
   const str = value === undefined ? '' : String(value);
@@ -21,6 +41,12 @@ function escapeCsvCell(value: string | number | undefined): string {
 
 export default function App() {
   const [selectedBiomarker, setSelectedBiomarker] = useState<'pepilline' | 'terra_preta'>('pepilline');
+  const [viewMode, setViewMode] = useState<ViewMode>('faults');
+  const [freqIndex, setFreqIndex] = useState<number>(3);
+  const [activeModalities, setActiveModalities] = useState<GeologicModality[]>([
+    'Sísmica',
+    'Electromagnética',
+  ]);
   const [exported, setExported] = useState<boolean>(false);
 
   const sensorDataRef = useRef<SensorData[]>([]);
@@ -33,6 +59,12 @@ export default function App() {
   const handlePgaDataUpdate = useCallback((records: PGADataPoint[]) => {
     pgaDataRef.current = records;
   }, []);
+
+  const toggleModality = (mod: GeologicModality) => {
+    setActiveModalities((prev) =>
+      prev.includes(mod) ? (prev.length > 1 ? prev.filter((m) => m !== mod) : prev) : [...prev, mod]
+    );
+  };
 
   const handleExportCsv = () => {
     const sensorRecords = sensorDataRef.current;
@@ -118,14 +150,15 @@ export default function App() {
       </aside>
 
       {/* Main Area: Map Visualization & Telemetry */}
-      <main className="flex-1 flex flex-col p-4 lg:p-5 gap-4 overflow-hidden min-w-0">
-        <header className="flex flex-wrap justify-between items-center gap-3 pb-3 border-b border-slate-800 shrink-0">
+      <main className="flex-1 flex flex-col p-4 lg:p-5 gap-3.5 overflow-hidden min-w-0">
+        <header className="flex flex-wrap justify-between items-center gap-2.5 pb-3 border-b border-slate-800 shrink-0">
           <h2 className="text-lg lg:text-xl font-medium text-slate-100">Exploración del Subsuelo</h2>
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
+            <SecurityStatusBadge />
             <select
               value={selectedBiomarker}
               onChange={(e) => setSelectedBiomarker(e.target.value as 'pepilline' | 'terra_preta')}
-              className="bg-slate-900 border border-slate-700 text-cyan-400 text-xs px-3 py-1.5 rounded font-mono focus:outline-none focus:border-cyan-500"
+              className="bg-slate-900 border border-slate-700 text-cyan-400 text-xs px-2.5 py-1.5 rounded font-mono focus:outline-none focus:border-cyan-500"
             >
               <option value="pepilline">Pepilline</option>
               <option value="terra_preta">Terra Preta</option>
@@ -133,28 +166,109 @@ export default function App() {
             <button
               type="button"
               onClick={handleExportCsv}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-mono border transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-mono border transition-colors cursor-pointer ${
                 exported
                   ? 'bg-emerald-950/60 border-emerald-700 text-emerald-400'
                   : 'bg-cyan-950/40 border-cyan-800/80 text-cyan-300 hover:bg-cyan-900/50 hover:border-cyan-500'
               }`}
             >
               {exported ? <Check className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
-              {exported ? 'CSV Exportado' : 'Exportar CSV'}
+              {exported ? 'Exportado' : 'Exportar CSV'}
             </button>
-            <div className="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded text-xs text-cyan-400 font-mono">
+            <div className="px-2.5 py-1.5 bg-slate-900 border border-slate-800 rounded text-[11px] text-cyan-400 font-mono hidden xl:block">
               SISTEMA ACTIVO
             </div>
           </div>
         </header>
 
+        {/* Central View Switcher + Subsoil Modality Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-1 bg-[#111111] border border-slate-800 rounded-lg p-1">
+            <button
+              type="button"
+              onClick={() => setViewMode('faults')}
+              className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono transition-colors cursor-pointer ${
+                viewMode === 'faults'
+                  ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-700/70'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <GitBranch className="w-3.5 h-3.5" />
+              Fallas, Vetas y TVEI
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('subsoil')}
+              className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono transition-colors cursor-pointer ${
+                viewMode === 'subsoil'
+                  ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-700/70'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <Box className="w-3.5 h-3.5" />
+              Modelo 3D Subsuelo
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('oracles')}
+              className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs font-mono transition-colors cursor-pointer ${
+                viewMode === 'oracles'
+                  ? 'bg-cyan-950/80 text-cyan-300 border border-cyan-700/70'
+                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+              }`}
+            >
+              <Scale className="w-3.5 h-3.5" />
+              Oráculos ANM / RUCOM
+            </button>
+          </div>
+
+          {viewMode === 'subsoil' && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              {ALL_MODALITIES.map((mod) => {
+                const active = activeModalities.includes(mod);
+                return (
+                  <button
+                    key={mod}
+                    type="button"
+                    onClick={() => toggleModality(mod)}
+                    className={`px-2 py-1 rounded text-[10px] font-mono border cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-emerald-950/60 border-emerald-700/80 text-emerald-300'
+                        : 'bg-slate-900/70 border-slate-800 text-slate-500 hover:text-slate-300'
+                    }`}
+                  >
+                    {mod}
+                  </button>
+                );
+              })}
+              <select
+                value={freqIndex}
+                onChange={(e) => setFreqIndex(Number(e.target.value))}
+                className="bg-slate-900 border border-slate-700 text-cyan-300 text-[10px] px-2 py-1 rounded font-mono focus:outline-none"
+              >
+                {FREQUENCY_PRESETS.map((p, idx) => (
+                  <option key={p.label} value={idx}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+        </div>
+
         <div className="flex-1 flex flex-col lg:flex-row gap-4 overflow-y-auto lg:overflow-hidden min-h-0">
-          <div className="flex-1 min-w-0 min-h-[420px] lg:min-h-0 rounded-xl overflow-hidden border border-slate-800 bg-[#0F0F0F]">
-            <SubsoilVisualizer
-              frequencyRange={{ min: 0.1, max: 200, label: '0.1Hz - 200MHz' }}
-              activeModalities={['Sísmica']}
-              selectedBiomarker={selectedBiomarker}
-            />
+          <div className="flex-1 min-w-0 min-h-[460px] lg:min-h-0 rounded-xl overflow-hidden border border-slate-800 bg-[#0F0F0F]">
+            {viewMode === 'faults' ? (
+              <FaultVeinExplorer />
+            ) : viewMode === 'oracles' ? (
+              <MiningOraclePanel />
+            ) : (
+              <SubsoilVisualizer
+                frequencyRange={FREQUENCY_PRESETS[freqIndex]}
+                activeModalities={activeModalities}
+                selectedBiomarker={selectedBiomarker}
+              />
+            )}
           </div>
           <div className="w-full lg:w-[390px] xl:w-[420px] flex flex-col gap-4 shrink-0 lg:overflow-y-auto min-h-0">
             <div className="flex-1 min-h-[280px]">
