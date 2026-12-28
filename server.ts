@@ -108,6 +108,104 @@ app.post("/api/geocognitive/analyze", async (req, res) => {
 // Types for provider-agnostic Gerrit-IA audit
 type AuditProviderId = "gemini" | "openai" | "anthropic" | "ollama";
 
+const VALID_AUDIT_PROVIDERS: AuditProviderId[] = ["gemini", "openai", "anthropic", "ollama"];
+const SAFE_MODEL_REGEX = /^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,79}$/;
+const ALLOWED_GEMINI_MODELS = [
+  "gemini-helium",
+  "gemini-3.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-3.5-pro",
+];
+
+function sanitizeModelName(rawModel: unknown, fallback: string, allowlist?: string[]): string {
+  if (typeof rawModel !== "string") return fallback;
+  const trimmed = rawModel.trim();
+  if (!trimmed || !SAFE_MODEL_REGEX.test(trimmed)) return fallback;
+  if (allowlist && !allowlist.includes(trimmed)) return fallback;
+  return trimmed;
+}
+
+function isBlockedIpHostname(hostname: string): boolean {
+  const lower = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  // Block link-local / cloud metadata addresses (IPv4 & IPv6)
+  if (lower.startsWith("169.254.") || lower.startsWith("fe80:") || lower === "0.0.0.0") {
+    return true;
+  }
+  // Block private RFC1918 IPv4 ranges for remote URLs
+  if (/^10\./.test(lower) || /^192\.168\./.test(lower)) {
+    return true;
+  }
+  const match172 = lower.match(/^172\.(\d{1,3})\./);
+  if (match172) {
+    const secondOctet = Number(match172[1]);
+    if (secondOctet >= 16 && secondOctet <= 31) return true;
+  }
+  return false;
+}
+
+function isLoopbackHostname(hostname: string): boolean {
+  const lower = hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  return lower === "localhost" || lower === "127.0.0.1" || lower === "::1";
+}
+
+function resolveSafeBaseUrl(
+  rawEnvUrl: string | undefined,
+  fallback: string | null,
+  options: { allowLocalHttp?: boolean } = {}
+): { url: string | null; reason?: string } {
+  const candidate = (rawEnvUrl || "").trim().replace(/\/+$/, "");
+  if (!candidate) {
+    return { url: fallback };
+  }
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.username || parsed.password) {
+      return { url: null, reason: "La URL del proveedor no debe incluir credenciales embebidas." };
+    }
+    const isHttps = parsed.protocol === "https:";
+    const isLocalHttp =
+      Boolean(options.allowLocalHttp) &&
+      parsed.protocol === "http:" &&
+      isLoopbackHostname(parsed.hostname);
+
+    if (!isHttps && !isLocalHttp) {
+      return {
+        url: null,
+        reason: "Solo se permiten URLs HTTPS o endpoints locales (localhost / 127.0.0.1).",
+      };
+    }
+    if (isHttps && isBlockedIpHostname(parsed.hostname)) {
+      return {
+        url: null,
+        reason: "La dirección de destino no está permitida por política de red segura.",
+      };
+    }
+    // Keep only origin + safe pathname (drop query/hash)
+    const cleanPath = parsed.pathname.replace(/\/+$/, "");
+    return { url: `${parsed.origin}${cleanPath}` };
+  } catch {
+    return { url: null, reason: "El formato de la URL configurada en el servidor no es válido." };
+  }
+}
+
+function formatSafeUrlHint(resolvedUrl: string | null, envName: string): string {
+  if (!resolvedUrl) return `Definir en Secrets (${envName})`;
+  try {
+    const parsed = new URL(resolvedUrl);
+    return `${parsed.origin}${parsed.pathname.replace(/\/+$/, "")}`;
+  } catch {
+    return envName;
+  }
+}
+
+function sanitizeUpstreamError(text: string): string {
+  return text
+    .replace(/(Bearer\s+)[A-Za-z0-9._-]+/gi, "$1[redacted]")
+    .replace(/(sk-[A-Za-z0-9_-]{8,})/gi, "[redacted]")
+    .replace(/(AIza[A-Za-z0-9_-]{12,})/gi, "[redacted]")
+    .slice(0, 220);
+}
+
 const GERRIT_AUDIT_SCHEMA = {
   type: "object",
   properties: {
@@ -141,30 +239,75 @@ const GERRIT_AUDIT_SCHEMA = {
 };
 
 function getConfiguredProviders() {
+  const openAIResolved = resolveSafeBaseUrl(
+    process.env.OPENAI_BASE_URL,
+    "https://api.openai.com/v1",
+    { allowLocalHttp: true }
+  );
+  const ollamaResolved = resolveSafeBaseUrl(process.env.OLLAMA_BASE_URL, null, {
+    allowLocalHttp: true,
+  });
+
   return [
     {
       id: "gemini" as AuditProviderId,
-      label: "Gemini (gemini-helium)",
+      label: "Gemini",
+      mode: "Nube",
+      requiresApiKey: true,
       configured: Boolean(process.env.GEMINI_API_KEY),
       envHint: "GEMINI_API_KEY",
+      optionalEnvHints: ["GEMINI_MODEL"],
+      defaultModel: sanitizeModelName(
+        process.env.GEMINI_MODEL,
+        "gemini-helium",
+        ALLOWED_GEMINI_MODELS
+      ),
+      suggestedModels: ALLOWED_GEMINI_MODELS,
+      baseUrlHint: "API oficial Gemini (Google GenAI)",
+      hasCustomBaseUrl: false,
+      endpointWarning: null as string | null,
     },
     {
       id: "openai" as AuditProviderId,
       label: "OpenAI / Compatible",
-      configured: Boolean(process.env.OPENAI_API_KEY),
+      mode: "Nube / API",
+      requiresApiKey: true,
+      configured: Boolean(process.env.OPENAI_API_KEY) && Boolean(openAIResolved.url),
       envHint: "OPENAI_API_KEY",
+      optionalEnvHints: ["OPENAI_BASE_URL", "OPENAI_MODEL"],
+      defaultModel: sanitizeModelName(process.env.OPENAI_MODEL, "gpt-4o-mini"),
+      suggestedModels: ["gpt-4o-mini", "gpt-4o", "o3-mini"],
+      baseUrlHint: formatSafeUrlHint(openAIResolved.url, "OPENAI_BASE_URL"),
+      hasCustomBaseUrl: Boolean(process.env.OPENAI_BASE_URL?.trim()),
+      endpointWarning: openAIResolved.reason || null,
     },
     {
       id: "anthropic" as AuditProviderId,
       label: "Anthropic Claude",
+      mode: "Nube",
+      requiresApiKey: true,
       configured: Boolean(process.env.ANTHROPIC_API_KEY),
       envHint: "ANTHROPIC_API_KEY",
+      optionalEnvHints: ["ANTHROPIC_MODEL"],
+      defaultModel: sanitizeModelName(process.env.ANTHROPIC_MODEL, "claude-3-5-sonnet-latest"),
+      suggestedModels: ["claude-3-5-sonnet-latest", "claude-3-5-haiku-latest", "claude-3-7-sonnet-latest"],
+      baseUrlHint: "https://api.anthropic.com/v1",
+      hasCustomBaseUrl: false,
+      endpointWarning: null as string | null,
     },
     {
       id: "ollama" as AuditProviderId,
       label: "Ollama / Local",
-      configured: Boolean(process.env.OLLAMA_BASE_URL),
+      mode: "Local / Autohospedado",
+      requiresApiKey: false,
+      configured: Boolean(ollamaResolved.url),
       envHint: "OLLAMA_BASE_URL",
+      optionalEnvHints: ["OLLAMA_MODEL"],
+      defaultModel: sanitizeModelName(process.env.OLLAMA_MODEL, "llama3.1"),
+      suggestedModels: ["llama3.1", "qwen2.5-coder:7b", "deepseek-r1:8b", "mistral"],
+      baseUrlHint: formatSafeUrlHint(ollamaResolved.url, "OLLAMA_BASE_URL"),
+      hasCustomBaseUrl: Boolean(ollamaResolved.url),
+      endpointWarning: ollamaResolved.reason || null,
     },
   ];
 }
@@ -173,11 +316,214 @@ app.get("/api/audit/providers", (_req, res) => {
   res.json({ providers: getConfiguredProviders() });
 });
 
+app.post("/api/audit/test", async (req, res) => {
+  const startedAt = Date.now();
+  try {
+    const { provider = "gemini", model } = req.body ?? {};
+    const selectedProvider = VALID_AUDIT_PROVIDERS.includes(provider)
+      ? (provider as AuditProviderId)
+      : null;
+
+    if (!selectedProvider) {
+      return res.status(400).json({ ok: false, error: "Proveedor de IA no válido." });
+    }
+
+    if (selectedProvider === "gemini") {
+      if (!process.env.GEMINI_API_KEY) {
+        return res.status(501).json({
+          ok: false,
+          provider: selectedProvider,
+          latencyMs: Date.now() - startedAt,
+          message: "Falta GEMINI_API_KEY en Settings > Secrets.",
+        });
+      }
+      const targetModel = sanitizeModelName(
+        model,
+        sanitizeModelName(process.env.GEMINI_MODEL, "gemini-helium", ALLOWED_GEMINI_MODELS),
+        ALLOWED_GEMINI_MODELS
+      );
+      const ai = getGeminiClient();
+      const interaction = await ai.interactions.create({
+        model: targetModel,
+        input: "Responde únicamente con la palabra OK.",
+        store: false,
+      });
+      const reply = (interaction.output_text || "").trim();
+      return res.json({
+        ok: true,
+        provider: selectedProvider,
+        model: targetModel,
+        latencyMs: Date.now() - startedAt,
+        message: reply ? `Conexión verificada con ${targetModel}.` : "Endpoint Gemini alcanzable.",
+        availableModels: ALLOWED_GEMINI_MODELS,
+      });
+    }
+
+    if (selectedProvider === "openai") {
+      const apiKey = process.env.OPENAI_API_KEY;
+      if (!apiKey) {
+        return res.status(501).json({
+          ok: false,
+          provider: selectedProvider,
+          latencyMs: Date.now() - startedAt,
+          message: "Falta OPENAI_API_KEY en Settings > Secrets.",
+        });
+      }
+      const baseResolved = resolveSafeBaseUrl(
+        process.env.OPENAI_BASE_URL,
+        "https://api.openai.com/v1",
+        { allowLocalHttp: true }
+      );
+      if (!baseResolved.url) {
+        return res.status(400).json({
+          ok: false,
+          provider: selectedProvider,
+          latencyMs: Date.now() - startedAt,
+          message: baseResolved.reason || "OPENAI_BASE_URL no es válida.",
+        });
+      }
+      const targetModel = sanitizeModelName(model, sanitizeModelName(process.env.OPENAI_MODEL, "gpt-4o-mini"));
+      const upstream = await fetch(`${baseResolved.url}/models`, {
+        method: "GET",
+        headers: { Authorization: `Bearer ${apiKey}` },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!upstream.ok) {
+        const errBody = await upstream.text();
+        return res.status(502).json({
+          ok: false,
+          provider: selectedProvider,
+          model: targetModel,
+          latencyMs: Date.now() - startedAt,
+          message: `OpenAI-compatible respondió (${upstream.status}): ${sanitizeUpstreamError(errBody)}`,
+        });
+      }
+      const parsed = await upstream.json();
+      const rawList = Array.isArray(parsed?.data) ? parsed.data : [];
+      const availableModels = rawList
+        .map((m: { id?: unknown }) => (typeof m?.id === "string" ? m.id : ""))
+        .filter((id: string) => id && SAFE_MODEL_REGEX.test(id))
+        .slice(0, 25);
+
+      return res.json({
+        ok: true,
+        provider: selectedProvider,
+        model: targetModel,
+        latencyMs: Date.now() - startedAt,
+        message: `Conexión verificada (${availableModels.length} modelos disponibles).`,
+        availableModels,
+      });
+    }
+
+    if (selectedProvider === "anthropic") {
+      const apiKey = process.env.ANTHROPIC_API_KEY;
+      if (!apiKey) {
+        return res.status(501).json({
+          ok: false,
+          provider: selectedProvider,
+          latencyMs: Date.now() - startedAt,
+          message: "Falta ANTHROPIC_API_KEY en Settings > Secrets.",
+        });
+      }
+      const targetModel = sanitizeModelName(
+        model,
+        sanitizeModelName(process.env.ANTHROPIC_MODEL, "claude-3-5-sonnet-latest")
+      );
+      const upstream = await fetch("https://api.anthropic.com/v1/models", {
+        method: "GET",
+        headers: {
+          "x-api-key": apiKey,
+          "anthropic-version": "2023-06-01",
+        },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!upstream.ok) {
+        const errBody = await upstream.text();
+        return res.status(502).json({
+          ok: false,
+          provider: selectedProvider,
+          model: targetModel,
+          latencyMs: Date.now() - startedAt,
+          message: `Anthropic respondió (${upstream.status}): ${sanitizeUpstreamError(errBody)}`,
+        });
+      }
+      const parsed = await upstream.json();
+      const rawList = Array.isArray(parsed?.data) ? parsed.data : [];
+      const availableModels = rawList
+        .map((m: { id?: unknown }) => (typeof m?.id === "string" ? m.id : ""))
+        .filter((id: string) => id && SAFE_MODEL_REGEX.test(id))
+        .slice(0, 25);
+
+      return res.json({
+        ok: true,
+        provider: selectedProvider,
+        model: targetModel,
+        latencyMs: Date.now() - startedAt,
+        message: `Conexión verificada con Anthropic (${availableModels.length} modelos).`,
+        availableModels,
+      });
+    }
+
+    // Ollama
+    const ollamaResolved = resolveSafeBaseUrl(process.env.OLLAMA_BASE_URL, null, {
+      allowLocalHttp: true,
+    });
+    if (!ollamaResolved.url) {
+      return res.status(ollamaResolved.reason ? 400 : 501).json({
+        ok: false,
+        provider: selectedProvider,
+        latencyMs: Date.now() - startedAt,
+        message:
+          ollamaResolved.reason ||
+          "Falta OLLAMA_BASE_URL en Settings > Secrets (ej. https://tu-ollama.dominio o http://localhost:11434).",
+      });
+    }
+    const targetModel = sanitizeModelName(model, sanitizeModelName(process.env.OLLAMA_MODEL, "llama3.1"));
+    const upstream = await fetch(`${ollamaResolved.url}/api/tags`, {
+      method: "GET",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!upstream.ok) {
+      const errBody = await upstream.text();
+      return res.status(502).json({
+        ok: false,
+        provider: selectedProvider,
+        model: targetModel,
+        latencyMs: Date.now() - startedAt,
+        message: `Ollama respondió (${upstream.status}): ${sanitizeUpstreamError(errBody)}`,
+      });
+    }
+    const parsed = await upstream.json();
+    const rawList = Array.isArray(parsed?.models) ? parsed.models : [];
+    const availableModels = rawList
+      .map((m: { name?: unknown }) => (typeof m?.name === "string" ? m.name : ""))
+      .filter((name: string) => name && SAFE_MODEL_REGEX.test(name))
+      .slice(0, 40);
+
+    return res.json({
+      ok: true,
+      provider: selectedProvider,
+      model: targetModel,
+      latencyMs: Date.now() - startedAt,
+      message: `Ollama en línea (${availableModels.length} modelos locales detectados).`,
+      availableModels,
+    });
+  } catch (error: unknown) {
+    const rawMessage = error instanceof Error ? error.message : "No se pudo verificar la conexión.";
+    return res.status(502).json({
+      ok: false,
+      latencyMs: Date.now() - startedAt,
+      message: sanitizeUpstreamError(rawMessage),
+    });
+  }
+});
+
 app.post("/api/audit/gerrit", async (req, res) => {
   try {
-    const { provider = "gemini", targetCluster, tveiSummary, snippet } = req.body ?? {};
-    const validProviders: AuditProviderId[] = ["gemini", "openai", "anthropic", "ollama"];
-    const selectedProvider = validProviders.includes(provider) ? (provider as AuditProviderId) : null;
+    const { provider = "gemini", model, targetCluster, tveiSummary, snippet } = req.body ?? {};
+    const selectedProvider = VALID_AUDIT_PROVIDERS.includes(provider)
+      ? (provider as AuditProviderId)
+      : null;
 
     if (!selectedProvider) {
       return res.status(400).json({ error: "Proveedor de IA no válido." });
@@ -210,11 +556,17 @@ Snippet / Log opcional para revisión Gerrit:
 ${safeSnippet || "(Sin snippet adicional)"}`;
 
     let rawJsonText = "";
+    let usedModel = "";
 
     if (selectedProvider === "gemini") {
       const ai = getGeminiClient();
+      usedModel = sanitizeModelName(
+        model,
+        sanitizeModelName(process.env.GEMINI_MODEL, "gemini-helium", ALLOWED_GEMINI_MODELS),
+        ALLOWED_GEMINI_MODELS
+      );
       const interaction = await ai.interactions.create({
-        model: "gemini-helium",
+        model: usedModel,
         input: auditPrompt,
         system_instruction: systemInstruction,
         store: false,
@@ -229,46 +581,41 @@ ${safeSnippet || "(Sin snippet adicional)"}`;
       const apiKey = process.env.OPENAI_API_KEY;
       if (!apiKey) {
         return res.status(501).json({
-          error: "OPENAI_API_KEY no está configurada en el servidor. Agrégala en Secrets o selecciona Gemini.",
+          error: "OPENAI_API_KEY no está configurada en el servidor. Agrégala en Settings > Secrets o selecciona Gemini.",
         });
       }
-      const rawBaseUrl = (process.env.OPENAI_BASE_URL || "").trim().replace(/\/+$/, "");
-      let baseUrl = "https://api.openai.com/v1";
-      if (rawBaseUrl) {
-        try {
-          const parsedUrl = new URL(rawBaseUrl);
-          const isHttps = parsedUrl.protocol === "https:";
-          const isLocalHttp =
-            parsedUrl.protocol === "http:" &&
-            (parsedUrl.hostname === "localhost" ||
-              parsedUrl.hostname === "127.0.0.1" ||
-              parsedUrl.hostname === "::1");
-          if (isHttps || isLocalHttp) {
-            baseUrl = parsedUrl.toString().replace(/\/+$/, "");
-          }
-        } catch {
-          baseUrl = "https://api.openai.com/v1";
-        }
+      const baseResolved = resolveSafeBaseUrl(
+        process.env.OPENAI_BASE_URL,
+        "https://api.openai.com/v1",
+        { allowLocalHttp: true }
+      );
+      if (!baseResolved.url) {
+        return res.status(400).json({
+          error: baseResolved.reason || "OPENAI_BASE_URL no es válida.",
+        });
       }
-      const model = process.env.OPENAI_MODEL || "gpt-4o-mini";
-      const upstream = await fetch(`${baseUrl}/chat/completions`, {
+      usedModel = sanitizeModelName(model, sanitizeModelName(process.env.OPENAI_MODEL, "gpt-4o-mini"));
+      const upstream = await fetch(`${baseResolved.url}/chat/completions`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model,
+          model: usedModel,
           response_format: { type: "json_object" },
           messages: [
             { role: "system", content: systemInstruction },
             { role: "user", content: auditPrompt },
           ],
         }),
+        signal: AbortSignal.timeout(30000),
       });
       if (!upstream.ok) {
         const errBody = await upstream.text();
-        return res.status(502).json({ error: `Error de proveedor OpenAI-compatible (${upstream.status}): ${errBody.slice(0, 200)}` });
+        return res.status(502).json({
+          error: `Error de proveedor OpenAI-compatible (${upstream.status}): ${sanitizeUpstreamError(errBody)}`,
+        });
       }
       const parsed = await upstream.json();
       rawJsonText = parsed?.choices?.[0]?.message?.content?.trim() || "";
@@ -276,9 +623,13 @@ ${safeSnippet || "(Sin snippet adicional)"}`;
       const apiKey = process.env.ANTHROPIC_API_KEY;
       if (!apiKey) {
         return res.status(501).json({
-          error: "ANTHROPIC_API_KEY no está configurada en el servidor. Agrégala en Secrets o selecciona Gemini.",
+          error: "ANTHROPIC_API_KEY no está configurada en el servidor. Agrégala en Settings > Secrets o selecciona Gemini.",
         });
       }
+      usedModel = sanitizeModelName(
+        model,
+        sanitizeModelName(process.env.ANTHROPIC_MODEL, "claude-3-5-sonnet-latest")
+      );
       const upstream = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: {
@@ -287,30 +638,38 @@ ${safeSnippet || "(Sin snippet adicional)"}`;
           "anthropic-version": "2023-06-01",
         },
         body: JSON.stringify({
-          model: process.env.ANTHROPIC_MODEL || "claude-3-5-sonnet-latest",
+          model: usedModel,
           max_tokens: 1024,
           system: `${systemInstruction}\nDevuelve únicamente un objeto JSON válido con las claves: verdict, verdictLabel, riskLevel, summary, tveiCorrelationNote, findings.`,
           messages: [{ role: "user", content: auditPrompt }],
         }),
+        signal: AbortSignal.timeout(30000),
       });
       if (!upstream.ok) {
         const errBody = await upstream.text();
-        return res.status(502).json({ error: `Error de Anthropic (${upstream.status}): ${errBody.slice(0, 200)}` });
+        return res.status(502).json({
+          error: `Error de Anthropic (${upstream.status}): ${sanitizeUpstreamError(errBody)}`,
+        });
       }
       const parsed = await upstream.json();
       rawJsonText = parsed?.content?.[0]?.text?.trim() || "";
     } else if (selectedProvider === "ollama") {
-      const baseUrl = process.env.OLLAMA_BASE_URL;
-      if (!baseUrl) {
-        return res.status(501).json({
-          error: "OLLAMA_BASE_URL no está configurada en el servidor. Agrégala en Secrets o selecciona Gemini.",
+      const ollamaResolved = resolveSafeBaseUrl(process.env.OLLAMA_BASE_URL, null, {
+        allowLocalHttp: true,
+      });
+      if (!ollamaResolved.url) {
+        return res.status(ollamaResolved.reason ? 400 : 501).json({
+          error:
+            ollamaResolved.reason ||
+            "OLLAMA_BASE_URL no está configurada en el servidor. Agrégala en Settings > Secrets o selecciona Gemini.",
         });
       }
-      const upstream = await fetch(`${baseUrl.replace(/\/$/, "")}/api/chat`, {
+      usedModel = sanitizeModelName(model, sanitizeModelName(process.env.OLLAMA_MODEL, "llama3.1"));
+      const upstream = await fetch(`${ollamaResolved.url}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: process.env.OLLAMA_MODEL || "llama3.1",
+          model: usedModel,
           stream: false,
           format: "json",
           messages: [
@@ -318,10 +677,13 @@ ${safeSnippet || "(Sin snippet adicional)"}`;
             { role: "user", content: auditPrompt },
           ],
         }),
+        signal: AbortSignal.timeout(45000),
       });
       if (!upstream.ok) {
         const errBody = await upstream.text();
-        return res.status(502).json({ error: `Error de Ollama (${upstream.status}): ${errBody.slice(0, 200)}` });
+        return res.status(502).json({
+          error: `Error de Ollama (${upstream.status}): ${sanitizeUpstreamError(errBody)}`,
+        });
       }
       const parsed = await upstream.json();
       rawJsonText = parsed?.message?.content?.trim() || "";
@@ -340,13 +702,14 @@ ${safeSnippet || "(Sin snippet adicional)"}`;
 
     return res.json({
       provider: selectedProvider,
+      model: usedModel,
       auditedAt: new Date().toISOString(),
       audit,
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : "Error interno en la auditoría Gerrit-IA.";
     console.error("Error in Gerrit-IA audit:", error);
-    return res.status(500).json({ error: message });
+    return res.status(500).json({ error: sanitizeUpstreamError(message) });
   }
 });
 

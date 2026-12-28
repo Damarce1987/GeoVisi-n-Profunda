@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Bot,
@@ -7,16 +7,14 @@ import {
   Info,
   Loader2,
   Play,
+  Settings2,
   ShieldAlert,
 } from 'lucide-react';
 import { TVEIClusterInput, TVEITensorMetrics } from './TVEITensorAnalyzer';
-
-interface ProviderInfo {
-  id: 'gemini' | 'openai' | 'anthropic' | 'ollama';
-  label: string;
-  configured: boolean;
-  envHint: string;
-}
+import LLMProviderConfigPanel, {
+  AuditProviderId,
+  ProviderInfo,
+} from './LLMProviderConfigPanel';
 
 interface AuditFinding {
   severity: 'CRITICO' | 'ADVERTENCIA' | 'INFO';
@@ -27,6 +25,7 @@ interface AuditFinding {
 
 interface AuditResponse {
   provider: string;
+  model?: string;
   auditedAt: string;
   audit: {
     verdict: '+2' | '+1' | '0' | '-1';
@@ -45,36 +44,152 @@ interface GerritAuditPanelProps {
   freqHz: number;
 }
 
+interface StoredLLMPrefs {
+  selectedProvider?: AuditProviderId;
+  modelsByProvider?: Partial<Record<AuditProviderId, string>>;
+}
+
+const PREFS_STORAGE_KEY = 'geovision_gerrit_llm_prefs';
+const VALID_PROVIDER_IDS: AuditProviderId[] = ['gemini', 'openai', 'anthropic', 'ollama'];
+
+const FALLBACK_PROVIDERS: ProviderInfo[] = [
+  {
+    id: 'gemini',
+    label: 'Gemini',
+    mode: 'Nube',
+    requiresApiKey: true,
+    configured: true,
+    envHint: 'GEMINI_API_KEY',
+    optionalEnvHints: ['GEMINI_MODEL'],
+    defaultModel: 'gemini-helium',
+    suggestedModels: ['gemini-helium', 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.5-pro'],
+    baseUrlHint: 'API oficial Gemini (Google GenAI)',
+    hasCustomBaseUrl: false,
+    endpointWarning: null,
+  },
+  {
+    id: 'openai',
+    label: 'OpenAI / Compatible',
+    mode: 'Nube / API',
+    requiresApiKey: true,
+    configured: false,
+    envHint: 'OPENAI_API_KEY',
+    optionalEnvHints: ['OPENAI_BASE_URL', 'OPENAI_MODEL'],
+    defaultModel: 'gpt-4o-mini',
+    suggestedModels: ['gpt-4o-mini', 'gpt-4o', 'o3-mini'],
+    baseUrlHint: 'https://api.openai.com/v1',
+    hasCustomBaseUrl: false,
+    endpointWarning: null,
+  },
+  {
+    id: 'anthropic',
+    label: 'Anthropic Claude',
+    mode: 'Nube',
+    requiresApiKey: true,
+    configured: false,
+    envHint: 'ANTHROPIC_API_KEY',
+    optionalEnvHints: ['ANTHROPIC_MODEL'],
+    defaultModel: 'claude-3-5-sonnet-latest',
+    suggestedModels: ['claude-3-5-sonnet-latest', 'claude-3-5-haiku-latest', 'claude-3-7-sonnet-latest'],
+    baseUrlHint: 'https://api.anthropic.com/v1',
+    hasCustomBaseUrl: false,
+    endpointWarning: null,
+  },
+  {
+    id: 'ollama',
+    label: 'Ollama / Local',
+    mode: 'Local / Autohospedado',
+    requiresApiKey: false,
+    configured: false,
+    envHint: 'OLLAMA_BASE_URL',
+    optionalEnvHints: ['OLLAMA_MODEL'],
+    defaultModel: 'llama3.1',
+    suggestedModels: ['llama3.1', 'qwen2.5-coder:7b', 'deepseek-r1:8b', 'mistral'],
+    baseUrlHint: 'Definir en Secrets (OLLAMA_BASE_URL)',
+    hasCustomBaseUrl: false,
+    endpointWarning: null,
+  },
+];
+
+function loadStoredPrefs(): StoredLLMPrefs {
+  try {
+    const raw = window.localStorage.getItem(PREFS_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as StoredLLMPrefs;
+    const result: StoredLLMPrefs = {};
+    if (parsed.selectedProvider && VALID_PROVIDER_IDS.includes(parsed.selectedProvider)) {
+      result.selectedProvider = parsed.selectedProvider;
+    }
+    if (parsed.modelsByProvider && typeof parsed.modelsByProvider === 'object') {
+      const cleanModels: Partial<Record<AuditProviderId, string>> = {};
+      for (const id of VALID_PROVIDER_IDS) {
+        const value = parsed.modelsByProvider[id];
+        if (typeof value === 'string' && value.trim().length > 0 && value.trim().length <= 80) {
+          cleanModels[id] = value.trim();
+        }
+      }
+      result.modelsByProvider = cleanModels;
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}
+
 export default function GerritAuditPanel({
   cluster,
   tensor,
   pgaStress,
   freqHz,
 }: GerritAuditPanelProps) {
-  const [providers, setProviders] = useState<ProviderInfo[]>([]);
-  const [selectedProvider, setSelectedProvider] = useState<ProviderInfo['id']>('gemini');
+  const [providers, setProviders] = useState<ProviderInfo[]>(FALLBACK_PROVIDERS);
+  const [refreshingProviders, setRefreshingProviders] = useState(false);
+  const [selectedProvider, setSelectedProvider] = useState<AuditProviderId>(() => {
+    return loadStoredPrefs().selectedProvider || 'gemini';
+  });
+  const [modelsByProvider, setModelsByProvider] = useState<Partial<Record<AuditProviderId, string>>>(() => {
+    return loadStoredPrefs().modelsByProvider || {};
+  });
+  const [configOpen, setConfigOpen] = useState(false);
   const [snippet, setSnippet] = useState<string>(
     `// Parámetros de evaluación TVEI / Válvula de Falla\nconst thresholdPGA = 0.20; // g\nconst faultConductivity = ${cluster.conductivity}; // mS/m\nconst rhoMean = ${tensor.rhoMean}; // Ohm-m\nconst anisotropyLambda = ${tensor.anisotropyLambda};`
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorStatus, setErrorStatus] = useState<number | null>(null);
   const [result, setResult] = useState<AuditResponse | null>(null);
 
-  useEffect(() => {
-    let active = true;
-    fetch('/api/audit/providers')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data?.providers) return;
-        setProviders(data.providers);
-      })
-      .catch(() => {
-        // Fallback silently; server error surfaces on submit
-      });
-    return () => {
-      active = false;
-    };
+  const fetchProviders = useCallback(async () => {
+    setRefreshingProviders(true);
+    try {
+      const res = await fetch('/api/audit/providers');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data?.providers) && data.providers.length > 0) {
+        setProviders(data.providers as ProviderInfo[]);
+      }
+    } catch {
+      // Retain existing list if offline; explicit error surfaces on submit/test
+    } finally {
+      setRefreshingProviders(false);
+    }
   }, []);
+
+  useEffect(() => {
+    fetchProviders();
+  }, [fetchProviders]);
+
+  useEffect(() => {
+    try {
+      const prefs: StoredLLMPrefs = {
+        selectedProvider,
+        modelsByProvider,
+      };
+      window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+    } catch {
+      // Ignore storage quota/privacy restrictions
+    }
+  }, [selectedProvider, modelsByProvider]);
 
   useEffect(() => {
     setSnippet(
@@ -82,15 +197,29 @@ export default function GerritAuditPanel({
     );
   }, [cluster.id, cluster.name, cluster.faultZone, pgaStress, freqHz, tensor.rhoMean, tensor.anisotropyLambda, tensor.energyDensityJm3]);
 
+  const activeProviderInfo =
+    providers.find((p) => p.id === selectedProvider) || providers[0];
+  const activeModel =
+    (modelsByProvider[selectedProvider] || activeProviderInfo?.defaultModel || '').trim();
+
+  const handleChangeModel = (providerId: AuditProviderId, model: string) => {
+    setModelsByProvider((prev) => ({
+      ...prev,
+      [providerId]: model,
+    }));
+  };
+
   const handleRunAudit = async () => {
     setLoading(true);
     setError(null);
+    setErrorStatus(null);
     try {
       const res = await fetch('/api/audit/gerrit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           provider: selectedProvider,
+          model: activeModel || undefined,
           targetCluster: cluster,
           tveiSummary: {
             pgaStress,
@@ -102,12 +231,14 @@ export default function GerritAuditPanel({
       });
       const data = await res.json();
       if (!res.ok) {
+        setErrorStatus(res.status);
         setError(data?.error || 'No se pudo completar la auditoría Gerrit-IA.');
         setResult(null);
       } else {
         setResult(data as AuditResponse);
       }
     } catch (err: unknown) {
+      setErrorStatus(null);
       setError(err instanceof Error ? err.message : 'Error de red al consultar Gerrit-IA.');
       setResult(null);
     } finally {
@@ -155,7 +286,8 @@ export default function GerritAuditPanel({
               Auditoría Gerrit-IA (Multi-Proveedor)
             </div>
             <div className="text-[9.5px] font-mono text-slate-400 truncate">
-              Objetivo: {cluster.name} · ρ {tensor.rhoMean} Ω·m · λ {tensor.anisotropyLambda}
+              {cluster.name} · ρ {tensor.rhoMean} Ω·m · λ {tensor.anisotropyLambda} ·{' '}
+              <span className="text-cyan-300">{activeModel}</span>
             </div>
           </div>
         </div>
@@ -163,18 +295,29 @@ export default function GerritAuditPanel({
         <div className="flex items-center gap-2 flex-wrap">
           <select
             value={selectedProvider}
-            onChange={(e) => setSelectedProvider(e.target.value as ProviderInfo['id'])}
+            onChange={(e) => setSelectedProvider(e.target.value as AuditProviderId)}
             className="bg-slate-950 border border-slate-700 text-cyan-300 text-[10.5px] px-2.5 py-1.5 rounded font-mono focus:outline-none focus:border-cyan-500"
+            aria-label="Seleccionar proveedor LLM para Gerrit-IA"
           >
-            {(providers.length > 0
-              ? providers
-              : [{ id: 'gemini', label: 'Gemini (gemini-helium)', configured: true, envHint: 'GEMINI_API_KEY' }]
-            ).map((p) => (
+            {providers.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.label} {p.configured ? '✓' : `(${p.envHint})`}
               </option>
             ))}
           </select>
+
+          <button
+            type="button"
+            onClick={() => setConfigOpen((v) => !v)}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded text-[11px] font-mono border cursor-pointer transition-colors ${
+              configOpen
+                ? 'bg-cyan-950/70 border-cyan-500 text-cyan-200'
+                : 'bg-slate-950 border-slate-700 text-slate-300 hover:border-cyan-600 hover:text-cyan-200'
+            }`}
+          >
+            <Settings2 className="w-3.5 h-3.5" />
+            Configurar LLM
+          </button>
 
           <button
             type="button"
@@ -195,6 +338,24 @@ export default function GerritAuditPanel({
         </div>
       </div>
 
+      {/* Collapsible Provider-Agnostic LLM Config Panel */}
+      {configOpen && (
+        <LLMProviderConfigPanel
+          providers={providers}
+          selectedProvider={selectedProvider}
+          modelsByProvider={modelsByProvider}
+          refreshingProviders={refreshingProviders}
+          onSelectProvider={(id) => {
+            setSelectedProvider(id);
+            setError(null);
+            setErrorStatus(null);
+          }}
+          onChangeModel={handleChangeModel}
+          onRefreshProviders={fetchProviders}
+          onClose={() => setConfigOpen(false)}
+        />
+      )}
+
       {/* Snippet Editor */}
       <div className="bg-[#111111] border border-slate-800 rounded-lg p-2.5 flex flex-col gap-1.5">
         <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
@@ -211,9 +372,20 @@ export default function GerritAuditPanel({
 
       {/* Error Message */}
       {error && (
-        <div className="bg-rose-950/40 border border-rose-800/80 rounded-lg p-3 text-xs text-rose-200 flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-          <span>{error}</span>
+        <div className="bg-rose-950/40 border border-rose-800/80 rounded-lg p-3 text-xs text-rose-200 flex flex-wrap items-start justify-between gap-2">
+          <div className="flex items-start gap-2 min-w-0 flex-1">
+            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <span>{error}</span>
+          </div>
+          {errorStatus === 501 && !configOpen && (
+            <button
+              type="button"
+              onClick={() => setConfigOpen(true)}
+              className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-mono bg-rose-900/50 border border-rose-700 text-rose-100 hover:bg-rose-900/80 cursor-pointer transition-colors shrink-0"
+            >
+              <Settings2 className="w-3 h-3" /> Abrir configuración LLM
+            </button>
+          )}
         </div>
       )}
 
@@ -234,10 +406,15 @@ export default function GerritAuditPanel({
                   {result.audit.verdictLabel}
                 </span>
               </div>
-              <div className="text-[10px] font-mono text-slate-400 mt-1 flex items-center gap-1.5">
+              <div className="text-[10px] font-mono text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">
                 <Bot className="w-3 h-3 text-cyan-400" />
-                Proveedor: <span className="text-cyan-300 uppercase">{result.provider}</span> · Riesgo:{' '}
-                <span className="text-slate-200">{result.audit.riskLevel}</span>
+                Proveedor: <span className="text-cyan-300 uppercase">{result.provider}</span>
+                {result.model && (
+                  <>
+                    · Modelo: <span className="text-slate-200">{result.model}</span>
+                  </>
+                )}{' '}
+                · Riesgo: <span className="text-slate-200">{result.audit.riskLevel}</span>
               </div>
             </div>
             <span className="text-[9.5px] font-mono text-slate-500">
@@ -289,7 +466,8 @@ export default function GerritAuditPanel({
             Ejecuta <strong className="text-cyan-300">Auditar Falla / TVEI</strong> para obtener un
             dictamen estructurado estilo Gerrit (<code className="text-cyan-300">+2 / +1 / -1</code>)
             sobre el clúster, la correlación electromagnética TVEI y los parámetros ingresados.
-            Configuración agnóstica gestionada mediante variables de entorno del servidor.
+            Usa <strong className="text-cyan-300">Configurar LLM</strong> para gestionar Gemini,
+            OpenAI, Anthropic y Ollama.
           </div>
         )
       )}
