@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   AlertTriangle,
   ExternalLink,
+  GitBranch,
   Globe,
   History,
   Loader2,
@@ -9,6 +10,7 @@ import {
   Search,
   ShieldCheck,
 } from 'lucide-react';
+import OracleDecisionPipeline from './OracleDecisionPipeline';
 
 interface OracleSource {
   title: string;
@@ -36,6 +38,7 @@ const MINERAL_PRESETS = [
   { label: 'Oro Carlin (Au)', registry: 'RUCOM', note: 'Diseminado · control RUCOM' },
   { label: 'Esmeraldas (Berilo)', registry: 'RUCOM', note: 'Cordillera Oriental · ANM/RUCOM' },
   { label: 'Cobre / Molibdeno (Cu-Mo)', registry: 'ANM', note: 'Pórfidos / vetas hidrotermales' },
+  { label: 'Tierras Raras (REE)', registry: 'ANM', note: 'Minerales tecnológicos estratégicos' },
   { label: 'Metales RAEE (Minería Urbana)', registry: 'ANLA/RAEE', note: 'Au, Ag, Cu, Li, Co, tierras raras' },
 ];
 
@@ -52,10 +55,15 @@ const REGION_OPTIONS = [
 ];
 
 const DEFAULT_PORTALS: OfficialPortal[] = [
+  { name: 'ANM — Portal Oficial', url: 'https://www.anm.gov.co' },
   { name: 'ANM — AnnA Minería', url: 'https://annamineria.anm.gov.co' },
-  { name: 'RUCOM — Comercializadores', url: 'https://www.anm.gov.co/?q=rucom' },
+  {
+    name: 'RUCOM — Comercializadores (ANM)',
+    url: 'https://www.anm.gov.co/registro-unico-de-comercializadores-de-minerales',
+  },
   { name: 'SGC — Servicio Geológico', url: 'https://www2.sgc.gov.co' },
   { name: 'ANLA — Gestión RAEE', url: 'https://www.anla.gov.co' },
+  { name: 'ALS Global — Laboratorios', url: 'https://www.alsglobal.com' },
 ];
 
 function safeHref(url: string): string {
@@ -68,6 +76,7 @@ function safeHref(url: string): string {
 }
 
 export default function MiningOraclePanel() {
+  const [activeTab, setActiveTab] = useState<'oracle' | 'pipeline'>('oracle');
   const [mineral, setMineral] = useState<string>('Litio (Li)');
   const [registry, setRegistry] = useState<string>('TODOS');
   const [region, setRegion] = useState<string>('Colombia (Nacional)');
@@ -138,6 +147,52 @@ export default function MiningOraclePanel() {
           <Globe className="w-3 h-3" /> EN VIVO · GROUNDING
         </span>
       </div>
+
+      {/* Sub-tab Switcher */}
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-800/90 pb-2 shrink-0">
+        <button
+          type="button"
+          onClick={() => setActiveTab('oracle')}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-[10.5px] font-mono border cursor-pointer transition-colors ${
+            activeTab === 'oracle'
+              ? 'bg-cyan-950/80 border-cyan-500 text-cyan-200'
+              : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+          }`}
+        >
+          <Search className="w-3.5 h-3.5" /> Consulta en Vivo (ANM / RUCOM)
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('pipeline')}
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-[10.5px] font-mono border cursor-pointer transition-colors ${
+            activeTab === 'pipeline'
+              ? 'bg-cyan-950/80 border-cyan-500 text-cyan-200'
+              : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+          }`}
+        >
+          <GitBranch className="w-3.5 h-3.5" /> Secuencia ALS y Trámites
+        </button>
+      </div>
+
+      {activeTab === 'pipeline' ? (
+        <OracleDecisionPipeline
+          oracleContext={{
+            mineral,
+            registry,
+            region,
+            query,
+            lastConsultedAt: result?.consultedAt,
+            lastSourcesCount: result?.sources.length,
+          }}
+          onSyncOracle={(preset) => {
+            setMineral(preset.mineral);
+            setRegistry(preset.registry);
+            setQuery(preset.query);
+            setActiveTab('oracle');
+          }}
+        />
+      ) : (
+        <>
 
       {/* Quick Mineral Presets */}
       <div className="flex flex-wrap gap-1.5 shrink-0">
@@ -347,6 +402,8 @@ export default function MiningOraclePanel() {
           )}
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

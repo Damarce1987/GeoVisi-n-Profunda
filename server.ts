@@ -787,10 +787,15 @@ REGLAS ESTRICTAS:
       report: reportText,
       sources: Array.from(sourcesByUrl.values()),
       officialPortals: [
+        { name: "ANM — Portal Oficial", url: "https://www.anm.gov.co" },
         { name: "ANM — AnnA Minería", url: "https://annamineria.anm.gov.co" },
-        { name: "RUCOM — Comercializadores", url: "https://www.anm.gov.co/?q=rucom" },
+        {
+          name: "RUCOM — Comercializadores (ANM)",
+          url: "https://www.anm.gov.co/registro-unico-de-comercializadores-de-minerales",
+        },
         { name: "SGC — Servicio Geológico", url: "https://www2.sgc.gov.co" },
         { name: "ANLA — Gestión RAEE", url: "https://www.anla.gov.co" },
+        { name: "ALS Global — Laboratorios", url: "https://www.alsglobal.com" },
       ],
     });
   } catch (error: unknown) {
