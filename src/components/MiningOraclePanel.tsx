@@ -170,7 +170,7 @@ export default function MiningOraclePanel() {
               : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
           }`}
         >
-          <GitBranch className="w-3.5 h-3.5" /> Secuencia ALS y Trámites
+          <GitBranch className="w-3.5 h-3.5" /> Bóveda, ALS y NI 43-101
         </button>
       </div>
 

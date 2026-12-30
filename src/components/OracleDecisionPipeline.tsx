@@ -1,15 +1,16 @@
-import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  Calculator,
   Check,
   CheckCircle2,
   ClipboardCheck,
   Clock,
   Copy,
+  Cpu,
   Download,
   Eye,
   EyeOff,
-  FileCheck2,
   FileText,
   FlaskConical,
   GitBranch,
@@ -19,8 +20,10 @@ import {
   Search,
   ShieldCheck,
   Trash2,
-  Upload,
 } from 'lucide-react';
+import NI43101ReportBuilder from './NI43101ReportBuilder';
+import PrivateVaultAuditPanel, { type VaultAuditRecord } from './PrivateVaultAuditPanel';
+import ControlPlaneInventoryPanel from './ControlPlaneInventoryPanel';
 
 export type StageStatus = 'pendiente' | 'en_curso' | 'completado' | 'bloqueado';
 
@@ -59,16 +62,6 @@ interface BlindSample {
   controlType: 'Muestra' | 'Blanco' | 'Duplicado' | 'CRM';
 }
 
-interface VaultRecord {
-  id: string;
-  fileName: string;
-  fileSizeBytes: number;
-  sha256: string;
-  cufeRef: string;
-  workOrder: string;
-  registeredAt: string;
-}
-
 interface StoredPipeline {
   stages: Record<string, StageState>;
   includeOracleContext: boolean;
@@ -76,9 +69,10 @@ interface StoredPipeline {
   nitRef: string;
   sgsQuoteRef: string;
   budgetCapCop: string;
+  anmLocalStatus: string;
   decisionNote: string;
   samples: BlindSample[];
-  vault: VaultRecord[];
+  vault: VaultAuditRecord[];
 }
 
 interface OracleContextSummary {
@@ -306,6 +300,7 @@ function loadStoredPipeline(): StoredPipeline {
     nitRef: '',
     sgsQuoteRef: '',
     budgetCapCop: '',
+    anmLocalStatus: '',
     decisionNote: '',
     samples: createDefaultSamples(),
     vault: [],
@@ -337,6 +332,7 @@ function loadStoredPipeline(): StoredPipeline {
       nitRef: typeof parsed.nitRef === 'string' ? parsed.nitRef.slice(0, 40) : '',
       sgsQuoteRef: typeof parsed.sgsQuoteRef === 'string' ? parsed.sgsQuoteRef.slice(0, 120) : '',
       budgetCapCop: typeof parsed.budgetCapCop === 'string' ? parsed.budgetCapCop.slice(0, 40) : '',
+      anmLocalStatus: typeof parsed.anmLocalStatus === 'string' ? parsed.anmLocalStatus.slice(0, 120) : '',
       decisionNote: typeof parsed.decisionNote === 'string' ? parsed.decisionNote.slice(0, 600) : '',
       samples: Array.isArray(parsed.samples) ? parsed.samples.slice(0, 100) : createDefaultSamples(),
       vault: Array.isArray(parsed.vault) ? parsed.vault.slice(0, 100) : [],
@@ -346,31 +342,17 @@ function loadStoredPipeline(): StoredPipeline {
   }
 }
 
-async function computeFileSha256(file: File): Promise<string> {
-  const buffer = await file.arrayBuffer();
-  const digest = await window.crypto.subtle.digest('SHA-256', buffer);
-  const hashArray = Array.from(new Uint8Array(digest));
-  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
 export default function OracleDecisionPipeline({
   oracleContext,
   onSyncOracle,
 }: OracleDecisionPipelineProps) {
-  const [subView, setSubView] = useState<'plan' | 'blind' | 'vault'>('plan');
+  const [subView, setSubView] = useState<'plan' | 'blind' | 'vault' | 'ni43101' | 'control'>('plan');
   const [pipeline, setPipeline] = useState<StoredPipeline>(() => loadStoredPipeline());
   const [subject, setSubject] = useState<string>(DEFAULT_EMAIL_SUBJECT);
   const [body, setBody] = useState<string>(DEFAULT_EMAIL_BODY);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [downloaded, setDownloaded] = useState<boolean>(false);
   const [showPrivateOrigins, setShowPrivateOrigins] = useState<boolean>(false);
-
-  // Vault SHA-256 form state
-  const [vaultWorkOrder, setVaultWorkOrder] = useState<string>('');
-  const [vaultCufe, setVaultCufe] = useState<string>('');
-  const [hashingFile, setHashingFile] = useState<boolean>(false);
-  const [vaultError, setVaultError] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     try {
@@ -572,58 +554,6 @@ export default function OracleDecisionPipeline({
     URL.revokeObjectURL(url);
   };
 
-  // Vault SHA-256 handler (100% browser-local)
-  const handleHashFile = async (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setVaultError(null);
-    setHashingFile(true);
-    try {
-      const sha256 = await computeFileSha256(file);
-      const record: VaultRecord = {
-        id: `vault-${Date.now()}`,
-        fileName: file.name,
-        fileSizeBytes: file.size,
-        sha256,
-        cufeRef: vaultCufe.trim().slice(0, 120),
-        workOrder: vaultWorkOrder.trim().slice(0, 80),
-        registeredAt: new Date().toISOString(),
-      };
-      setPipeline((prev) => ({ ...prev, vault: [record, ...prev.vault].slice(0, 100) }));
-      setVaultCufe('');
-      setVaultWorkOrder('');
-    } catch (err: unknown) {
-      setVaultError(
-        err instanceof Error
-          ? err.message
-          : 'No se pudo calcular la huella SHA-256 en este navegador.'
-      );
-    } finally {
-      setHashingFile(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
-    }
-  };
-
-  const handleExportVaultJson = () => {
-    const payload = {
-      project: 'LuminaOfSol · Lumina Oráculos',
-      standard: 'ISO/IEC 17025 / NI 43-101 Evidence Index',
-      exportedAt: new Date().toISOString(),
-      records: pipeline.vault,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: 'application/json;charset=utf-8',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'boveda_sha256_ALS_NI43101.json';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="flex flex-col gap-2.5 flex-1 min-h-0 overflow-hidden">
       {/* Compact Internal Mode Switcher */}
@@ -661,6 +591,28 @@ export default function OracleDecisionPipeline({
             }`}
           >
             <Lock className="w-3 h-3" /> Bóveda SHA-256 ({pipeline.vault.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubView('ni43101')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] font-mono border cursor-pointer transition-colors ${
+              subView === 'ni43101'
+                ? 'bg-cyan-950/80 border-cyan-500 text-cyan-200'
+                : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Calculator className="w-3 h-3" /> NI 43-101 y RAG
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubView('control')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] font-mono border cursor-pointer transition-colors ${
+              subView === 'control'
+                ? 'bg-cyan-950/80 border-cyan-500 text-cyan-200'
+                : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Cpu className="w-3 h-3" /> Nodos, ZKP y Control Plane
           </button>
         </div>
 
@@ -1216,138 +1168,46 @@ export default function OracleDecisionPipeline({
         </div>
       )}
 
-      {/* VIEW 3: PRIVATE SHA-256 VAULT */}
+      {/* VIEW 3: PRIVATE SHA-256 VAULT & INTERNAL AUDIT */}
       {subView === 'vault' && (
-        <div className="flex-1 flex flex-col gap-2.5 min-h-0 overflow-y-auto pr-0.5">
-          <div className="bg-[#111111] border border-cyan-900/60 rounded-lg p-3 flex flex-col gap-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-slate-100 flex items-center gap-1.5">
-                  <FileCheck2 className="w-4 h-4 text-cyan-400" />
-                  Bóveda Privada SHA-256 (Evidencia NI 43-101 / DIAN)
-                </h4>
-                <p className="text-[10px] font-mono text-slate-400 mt-0.5">
-                  Calcula la huella criptográfica SHA-256 real directamente en tu navegador sin subir archivos a ningún servidor externo.
-                </p>
-              </div>
-              {pipeline.vault.length > 0 && (
-                <button
-                  type="button"
-                  onClick={handleExportVaultJson}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] font-mono bg-slate-900 border border-slate-700 text-cyan-300 hover:border-cyan-600 cursor-pointer"
-                >
-                  <Download className="w-3 h-3" /> Exportar índice JSON
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <input
-                type="text"
-                value={vaultWorkOrder}
-                onChange={(e) => setVaultWorkOrder(e.target.value)}
-                placeholder="Orden Webtrieve™ (ej. ME26001234)"
-                maxLength={80}
-                className="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-[10.5px] font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-cyan-500"
-              />
-              <input
-                type="text"
-                value={vaultCufe}
-                onChange={(e) => setVaultCufe(e.target.value)}
-                placeholder="CUFE factura electrónica DIAN (opcional)"
-                maxLength={120}
-                className="bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-[10.5px] font-mono text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-cyan-500"
-              />
-              <div>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".pdf,.csv,.xlsx,.xls,.json,.txt"
-                  onChange={handleHashFile}
-                  className="hidden"
-                  id="vault-sha256-input"
-                />
-                <label
-                  htmlFor="vault-sha256-input"
-                  className="w-full h-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded text-[10.5px] font-mono bg-cyan-950/90 border border-cyan-600 text-cyan-200 hover:bg-cyan-900/80 cursor-pointer transition-colors"
-                >
-                  <Upload className="w-3.5 h-3.5" />
-                  {hashingFile ? 'Calculando SHA-256…' : 'Sellar PDF / CSV local'}
-                </label>
-              </div>
-            </div>
-
-            {vaultError && (
-              <div className="bg-rose-950/40 border border-rose-800/80 rounded px-2.5 py-1.5 text-[10.5px] text-rose-200">
-                {vaultError}
-              </div>
-            )}
-          </div>
-
-          {pipeline.vault.length === 0 ? (
-            <div className="bg-[#111111] border border-dashed border-slate-800 rounded-lg p-6 text-center text-xs text-slate-400">
-              Aún no hay certificados sellados. Cuando descargues tu informe PDF/CSV oficial de{' '}
-              <strong className="text-cyan-300">Webtrieve™</strong>, selecciónalo arriba para
-              registrar su huella <code className="text-cyan-300">SHA-256</code> y su referencia
-              CUFE.
-            </div>
-          ) : (
-            <div className="flex flex-col gap-2">
-              {pipeline.vault.map((rec) => (
-                <div
-                  key={rec.id}
-                  className="bg-[#111111] border border-slate-800 rounded-lg p-2.5 flex flex-col gap-1.5 font-mono text-[10px]"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-slate-100 font-semibold truncate">{rec.fileName}</span>
-                    <div className="flex items-center gap-2 shrink-0 text-slate-500">
-                      <span>{(rec.fileSizeBytes / 1024).toFixed(1)} KB</span>
-                      <span>{new Date(rec.registeredAt).toLocaleString()}</span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPipeline((prev) => ({
-                            ...prev,
-                            vault: prev.vault.filter((v) => v.id !== rec.id),
-                          }))
-                        }
-                        aria-label={`Eliminar registro ${rec.fileName}`}
-                        className="text-slate-500 hover:text-rose-400 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-950 border border-slate-800 rounded px-2 py-1">
-                    <code className="text-emerald-300 break-all">SHA-256: {rec.sha256}</code>
-                    <button
-                      type="button"
-                      onClick={() => copyText(rec.id, rec.sha256)}
-                      className="inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 cursor-pointer shrink-0"
-                    >
-                      {copiedKey === rec.id ? (
-                        <>
-                          <Check className="w-3 h-3 text-emerald-400" /> Copiado
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3" /> Copiar
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  {(rec.workOrder || rec.cufeRef) && (
-                    <div className="flex flex-wrap gap-3 text-slate-400 text-[9.5px]">
-                      {rec.workOrder && <span>Orden ALS: {rec.workOrder}</span>}
-                      {rec.cufeRef && <span>CUFE DIAN: {rec.cufeRef}</span>}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <PrivateVaultAuditPanel
+          vault={pipeline.vault}
+          anmLocalStatus={pipeline.anmLocalStatus}
+          onChangeAnmLocalStatus={(val) =>
+            setPipeline((prev) => ({ ...prev, anmLocalStatus: val }))
+          }
+          onAddRecord={(record) =>
+            setPipeline((prev) => ({
+              ...prev,
+              vault: [record, ...prev.vault].slice(0, 100),
+            }))
+          }
+          onUpdateRecord={(id, patch) =>
+            setPipeline((prev) => ({
+              ...prev,
+              vault: prev.vault.map((v) => (v.id === id ? { ...v, ...patch } : v)),
+            }))
+          }
+          onDeleteRecord={(id) =>
+            setPipeline((prev) => ({
+              ...prev,
+              vault: prev.vault.filter((v) => v.id !== id),
+            }))
+          }
+        />
       )}
+
+      {/* VIEW 4: NI 43-101 REPORT BUILDER & RAG AUDIT */}
+      {subView === 'ni43101' && (
+        <NI43101ReportBuilder
+          oracleContext={oracleContext}
+          samples={pipeline.samples}
+          vault={pipeline.vault}
+        />
+      )}
+
+      {/* VIEW 5: CONTROL PLANE, ZKP/CRYPTO ANTI-BIAS AUDIT & NOTEBOOKS */}
+      {subView === 'control' && <ControlPlaneInventoryPanel />}
     </div>
   );
 }
